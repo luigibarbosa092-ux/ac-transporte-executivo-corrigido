@@ -50,6 +50,7 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 body {
@@ -58,6 +59,7 @@ body {
   background-color: #FFFFFF;
   line-height: 1.6;
   overflow-x: hidden;
+  overscroll-behavior-x: none;
 }
 
 a {
@@ -1339,6 +1341,38 @@ h1, h2, h3, h4, h5, h6 {
 
   .container {
     padding: 0 20px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-content,
+  .services-section .container,
+  .differentials-section .container,
+  .about-section .container,
+  .faq-section .container,
+  .contact-section .container {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero-subtitle,
+  .section-subtitle {
+    max-width: 100%;
+  }
+
+  .hero-buttons .btn,
+  .about-text .btn,
+  .cta-box .btn,
+  .contact-form .btn,
+  .service-card-btn {
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    padding: 14px 18px;
+  }
+
+  .hero-buttons {
+    padding-right: 4px;
   }
 
   /* Header Fixo e Menu Mobile */
@@ -1365,12 +1399,14 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .nav-menu {
+    display: none;
     position: fixed;
     top: 0;
-    right: -100%;
-    width: 82%;
+    right: 0;
+    left: auto;
+    bottom: 0;
+    width: min(320px, 85vw);
     max-width: 320px;
-    height: 100vh;
     height: 100dvh;
     background: var(--navy-dark);
     flex-direction: column;
@@ -1378,13 +1414,16 @@ h1, h2, h3, h4, h5, h6 {
     align-items: flex-start;
     gap: 28px;
     padding: 48px 36px;
-    transition: var(--transition-normal);
+    transition: transform var(--transition-normal);
+    transform: translateX(100%);
     box-shadow: -10px 0 35px rgba(0, 0, 0, 0.6);
     z-index: 1000;
+    overflow-y: auto;
   }
 
   .nav-menu.active {
-    right: 0;
+    display: flex;
+    transform: translateX(0);
   }
 
   .nav-link {
@@ -1471,6 +1510,27 @@ h1, h2, h3, h4, h5, h6 {
     padding: 28px 24px;
   }
 
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    min-width: 0;
+  }
+
+  .about-text,
+  .about-images,
+  .about-text > * {
+    min-width: 0;
+  }
+
+  .about-images {
+    width: 100%;
+  }
+
+  .about-img {
+    width: 100%;
+    max-width: 100%;
+  }
+
   .differentials-image {
     max-height: 320px;
     height: clamp(240px, 40vh, 320px);
@@ -1522,6 +1582,13 @@ h1, h2, h3, h4, h5, h6 {
 
   .testimonials-ticker-wrapper {
     padding: 16px 0 32px 0;
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  .testimonials-ticker-track {
+    min-width: 100%;
+    padding: 0 12px;
   }
 
   .testimonial-card {
@@ -1553,6 +1620,15 @@ h1, h2, h3, h4, h5, h6 {
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .footer-brand p {
+    max-width: 100%;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 
   .footer-bottom {
@@ -1604,21 +1680,57 @@ h1, h2, h3, h4, h5, h6 {
 
   .hero-title {
     font-size: 1.85rem;
+    line-height: 1.2;
   }
 
   .testimonial-card {
-    width: 280px;
-    max-width: 84vw;
+    width: min(280px, 90vw);
+    max-width: 100%;
     padding: 20px 16px;
+  }
+
+  .testimonials-ticker-track {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .testimonials-ticker-wrapper {
+    padding: 14px 0 30px 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    width: 100%;
+  }
+
+  .testimonial-card {
+    min-width: min(280px, 90vw);
+    width: min(280px, 90vw);
+    max-width: 100%;
+    flex-shrink: 0;
   }
 
   .contact-info-card, .contact-form-card {
     padding: 24px 18px;
   }
 
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
   .btn-lg {
-    padding: 16px 24px;
-    font-size: 1rem;
+    padding: 14px 20px;
+    font-size: 0.975rem;
+  }
+
+  .accordion {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .accordion-item {
+    width: 100%;
   }
 
   .accordion-header {
@@ -1629,6 +1741,19 @@ h1, h2, h3, h4, h5, h6 {
   .accordion-body {
     padding: 0 16px 18px 16px;
     font-size: 0.925rem;
+  }
+
+  .accordion-header {
+    gap: 12px;
+  }
+
+  .accordion {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .accordion-item {
+    width: 100%;
   }
 }
 
