@@ -1,30 +1,19 @@
 /**
- * ==========================================================================
- * AC TRANSPORTE EXECUTIVO - INTERATIVIDADE (JAVASCRIPT PURO)
- * ==========================================================================
+ * AC TRANSPORTE EXECUTIVO - INTERATIVIDADE
  */
 
 document.addEventListener('DOMContentLoaded', function() {
-  
-  /* ------------------------------------------------------------------------
-   * 1. HEADER FIXO COM ALTERAÇÃO NO SCROLL
-   * ------------------------------------------------------------------------ */
   const header = document.querySelector('.header');
-  
+
   function handleHeaderScroll() {
-    if (window.scrollY > 40) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
+    if (header) {
+      header.classList.toggle('scrolled', window.scrollY > 40);
     }
   }
 
   window.addEventListener('scroll', handleHeaderScroll);
-  handleHeaderScroll(); // Executa ao carregar para garantir estado correto
+  handleHeaderScroll();
 
-  /* ------------------------------------------------------------------------
-   * 2. MENU HAMBÚRGUER MOBILE
-   * ------------------------------------------------------------------------ */
   const hamburger = document.querySelector('.hamburger');
   const navMenu = document.querySelector('.nav-menu');
   const navLinks = document.querySelectorAll('.nav-link');
@@ -34,11 +23,9 @@ document.addEventListener('DOMContentLoaded', function() {
       e.stopPropagation();
       hamburger.classList.toggle('open');
       navMenu.classList.toggle('active');
-      const isExpanded = hamburger.classList.contains('open');
-      hamburger.setAttribute('aria-expanded', isExpanded);
+      hamburger.setAttribute('aria-expanded', hamburger.classList.contains('open'));
     });
 
-    // Fechar menu ao clicar em qualquer link
     navLinks.forEach(link => {
       link.addEventListener('click', function() {
         hamburger.classList.remove('open');
@@ -47,7 +34,6 @@ document.addEventListener('DOMContentLoaded', function() {
       });
     });
 
-    // Fechar menu ao clicar fora dele
     document.addEventListener('click', function(e) {
       if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
         hamburger.classList.remove('open');
@@ -57,96 +43,73 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  /* ------------------------------------------------------------------------
-   * 3. ACORDEÃO DA SEÇÃO DE FAQ
-   * ------------------------------------------------------------------------ */
   const accordionItems = document.querySelectorAll('.accordion-item');
-
   accordionItems.forEach(item => {
-    const accordionHeader = item.querySelector('.accordion-header');
-    const accordionContent = item.querySelector('.accordion-content');
+    const headerButton = item.querySelector('.accordion-header');
+    const content = item.querySelector('.accordion-content');
 
-    accordionHeader.addEventListener('click', function() {
+    if (!headerButton || !content) return;
+
+    headerButton.addEventListener('click', function() {
       const isActive = item.classList.contains('active');
 
-      // Fecha todos os itens
       accordionItems.forEach(otherItem => {
         otherItem.classList.remove('active');
-        const content = otherItem.querySelector('.accordion-content');
-        if (content) {
-          content.style.maxHeight = null;
-        }
+        const otherContent = otherItem.querySelector('.accordion-content');
+        if (otherContent) otherContent.style.maxHeight = null;
       });
 
-      // Se o clicado não estava ativo, abre ele
       if (!isActive) {
         item.classList.add('active');
-        accordionContent.style.maxHeight = accordionContent.scrollHeight + 'px';
+        content.style.maxHeight = `${content.scrollHeight}px`;
       }
     });
   });
 
-  /* ------------------------------------------------------------------------
-   * 4. FORMULÁRIO DE CONTATO INTEGRAÇÃO WHATSAPP DULCIFICADO E FORMATADO
-   * ------------------------------------------------------------------------ */
   const contactForm = document.getElementById('whatsapp-form');
-
   if (contactForm) {
     contactForm.addEventListener('submit', function(e) {
       e.preventDefault();
 
       const nome = document.getElementById('nome').value.trim();
-      const telefone = document.getElementById('telefone').value.trim();
-      const servico = document.getElementById('servico').value;
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const tipoServico = document.getElementById('tipo-servico').value;
       const data = document.getElementById('data').value;
+      const horario = document.getElementById('horario').value;
+      const origem = document.getElementById('origem').value.trim();
+      const destino = document.getElementById('destino').value.trim();
+      const passageiros = document.getElementById('passageiros').value;
       const mensagem = document.getElementById('mensagem').value.trim();
 
-      if (!nome || !telefone) {
-        alert('Por favor, preencha seu nome e telefone para contato.');
+      if (!nome || !whatsapp || !email || !tipoServico || !data || !horario || !origem || !destino || !passageiros) {
+        alert('Por favor, preencha todos os campos obrigatórios para solicitar o orçamento.');
         return;
       }
 
-      // Formatando a data se preenchida (AAAA-MM-DD -> DD/MM/AAAA)
-      let dataFormatada = 'A combinar';
-      if (data) {
-        const partesData = data.split('-');
-        if (partesData.length === 3) {
-          dataFormatada = `${partesData[2]}/${partesData[1]}/${partesData[0]}`;
-        }
-      }
+      const dataFormatada = data.split('-').reverse().join('/');
+      let textMessage = 'Olá, gostaria de solicitar um orçamento para transporte executivo.\n\n';
+      textMessage += `Nome: ${nome}\n`;
+      textMessage += `WhatsApp: ${whatsapp}\n`;
+      textMessage += `E-mail: ${email}\n`;
+      textMessage += `Tipo de serviço: ${tipoServico}\n`;
+      textMessage += `Data: ${dataFormatada}\n`;
+      textMessage += `Horário: ${horario}\n`;
+      textMessage += `Origem: ${origem}\n`;
+      textMessage += `Destino: ${destino}\n`;
+      textMessage += `Número de passageiros: ${passageiros}\n`;
+      textMessage += `Mensagem: ${mensagem || 'Nenhuma observação adicional.'}`;
 
-      // Construção da mensagem formatada para WhatsApp
-      let textMessage = `Olá! Vim pelo site da AC Transporte Executivo e gostaria de solicitar um orçamento:\n\n`;
-      textMessage += `👤 *Nome:* ${nome}\n`;
-      textMessage += `📱 *Telefone:* ${telefone}\n`;
-      textMessage += `🚘 *Serviço desejado:* ${servico}\n`;
-      textMessage += `📅 *Data prevista:* ${dataFormatada}\n`;
-      
-      if (mensagem) {
-        textMessage += `📝 *Detalhes:* ${mensagem}\n`;
-      } else {
-        textMessage += `📝 *Detalhes:* Aguardando maiores informações.\n`;
-      }
-
-      // Codificação para URL
       const encodedMessage = encodeURIComponent(textMessage);
-      const whatsappNumber = "5581995470044";
-      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-
-      // Abre o WhatsApp em nova aba
-      window.open(whatsappUrl, '_blank');
+      window.open(`https://wa.me/5581995470044?text=${encodedMessage}`, '_blank', 'noopener,noreferrer');
     });
   }
 
-  /* ------------------------------------------------------------------------
-   * 5. MASCARA SIMPLES PARA TELEFONE
-   * ------------------------------------------------------------------------ */
-  const inputTel = document.getElementById('telefone');
-  if (inputTel) {
-    inputTel.addEventListener('input', function(e) {
+  const inputWhatsApp = document.getElementById('whatsapp');
+  if (inputWhatsApp) {
+    inputWhatsApp.addEventListener('input', function(e) {
       let value = e.target.value.replace(/\D/g, '');
       if (value.length > 11) value = value.slice(0, 11);
-      
       if (value.length > 6) {
         value = `(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7)}`;
       } else if (value.length > 2) {
@@ -158,14 +121,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  /* ------------------------------------------------------------------------
-   * 6. ATUALIZAR LINK ATIVO NA NAVEGAÇÃO DE ACORDO COM O SCROLL
-   * ------------------------------------------------------------------------ */
   const sections = document.querySelectorAll('section[id]');
-
   function highlightNavOnScroll() {
     const scrollY = window.pageYOffset;
-
     sections.forEach(current => {
       const sectionHeight = current.offsetHeight;
       const sectionTop = current.offsetTop - 120;
@@ -184,9 +142,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
   window.addEventListener('scroll', highlightNavOnScroll);
 
-  /* ------------------------------------------------------------------------
-   * 7. ESTEIRA DE DEPOIMENTOS - PAUSA NO HOVER E SUPORTE A ARRASTE (MOUSE/TOUCH)
-   * ------------------------------------------------------------------------ */
   const tickerWrapper = document.getElementById('testimonials-wrapper');
   if (tickerWrapper) {
     let isDown = false;
@@ -218,13 +173,7 @@ document.addEventListener('DOMContentLoaded', function() {
       tickerWrapper.scrollLeft = scrollLeft - walk;
     });
 
-    // Suporte para pausa ao tocar no celular
-    tickerWrapper.addEventListener('touchstart', () => {
-      tickerWrapper.classList.add('paused');
-    }, { passive: true });
-
-    tickerWrapper.addEventListener('touchend', () => {
-      tickerWrapper.classList.remove('paused');
-    }, { passive: true });
+    tickerWrapper.addEventListener('touchstart', () => tickerWrapper.classList.add('paused'), { passive: true });
+    tickerWrapper.addEventListener('touchend', () => tickerWrapper.classList.remove('paused'), { passive: true });
   }
 });
